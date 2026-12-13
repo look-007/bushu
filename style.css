@@ -1,0 +1,93 @@
+/*标签选择器（元素选择器）
+直接使用标签的名称作为选择器名称，应用到对应的标签上。
+*/
+div{
+    border-style: solid;
+    border-width: 3px;
+    border-color:red;
+    width: 400px;
+    height: 400px;
+}
+
+/*类选择器：
+使用"."来定义类选择器，应用到定义了属性class="myClass"的标签上。
+类名是自定义的
+*/
+.bgcolor{
+    /*！important 强制优先级最高*/
+    /*background-color:aquamarine !important;*/
+    background-color:aquamarine;
+}
+
+/*ID选择器：
+使用"#"来定义id选择器(id名应是唯一的），应用到定义了属性id="myId"的标签上。
+id名是自定义的，但是不能重复
+*/
+/*ID选择器优先级类>类样式*/
+#div3{
+    background-color: rgb(203, 7, 221);
+    overflow: hidden;/*隐藏溢出部分*/
+}
+
+/*属性选择器：
+使用"[]"来定义属性选择器，应用到定义了属性name="myName"的标签上。
+属性名是自定义的
+*/
+/*若选择器名为：[alt="tp"]，则会匹配选择所有alt="tp"属性的标签。*/
+img[alt="tp"]{
+    /*border-style: solid;
+    border-width:3px;
+    border-color:red;*/
+    border: solid 3px rgb(203, 238, 8);
+}
+
+/*伪类选择器：
+使用":"来定义伪类选择器，应用到定义了属性class="myClass"的标签上。
+伪类名是自定义的
+*/
+/*当鼠标悬停时改变div2的背景颜色*/
+/*伪类选择器优先级类>类样式*/
+#div2:hover{
+    background-color: aqua;
+ }
+ div:nth-of-type(2){
+    background-color: rgb(188, 121, 143);
+ }
+
+/* 后代选择器：
+使用空格来定义后代选择器，应用到后面(儿子标签）所有对应标签上。*/
+div span{
+    color: red;
+}
+
+/* 并集选择器：*/
+/*使用并集选择器给img和span设置悬停时改变边框颜色*/
+img:hover, span:hover{
+    border:dashed 5px green;
+}
+/*相邻兄弟选择器：
+使用"+"来定义相邻兄弟选择器，应用到后面紧挨着的第一个兄弟标签上。*/
+p span:nth-child(2)+span{
+    background-color: #9650ff;
+}
+
+/* 通用兄弟选择器：*/
+/* #div1 span:nth-child(1)~p,h2,h3{
+    text-decoration: underline;
+    */
+    /*符号*号是通配符，代表任意元素。*/
+    #div1 span:nth-child(1)~*{
+    text-decoration: underline;
+}
+
+/* 子类选择器：*/
+#div1>span{
+    background-color: black;
+}
+
+/*通用选择器：
+使用"*"来定义通用选择器，应用到所有标签上。*/
+*{
+    color: #9650ff;
+    background-color: wheat;
+}
